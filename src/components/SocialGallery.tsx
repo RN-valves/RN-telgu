@@ -60,6 +60,46 @@ const socialPosts = [
     title: 'Customer Stories',
     link: 'https://facebook.com/rnvalves',
     type: 'Image'
+  },
+  {
+    platform: 'YouTube Channel',
+    icon: YoutubeIcon,
+    image: 'https://rnvalves.media/Catalogue/categories/1773730022-showers-3png.png',
+    title: 'RN Valves YouTube Channel',
+    link: 'https://www.youtube.com/channel/UCpUUF6ZFL88S85IuSsHDRSQ',
+    type: 'Channel'
+  },
+  {
+    platform: 'YouTube Shorts',
+    icon: YoutubeIcon,
+    image: 'https://rnvalves.media/Catalogue/categories/1773730022-showers-3png.png',
+    title: 'Featured Short',
+    link: 'https://youtube.com/shorts/ur05s5OURbI?si=AR5R3aJ6c4z3i4rA',
+    type: 'Video'
+  },
+  {
+    platform: 'Instagram',
+    icon: InstagramIcon,
+    image: 'https://rnvalves.com/uploads/product/715764030-ptmt-faucet-1png.png',
+    title: 'Instagram Page',
+    link: 'https://www.instagram.com/rnvalvesandfaucets/',
+    type: 'Image'
+  },
+  {
+    platform: 'Facebook Page',
+    icon: FacebookIcon,
+    image: 'https://rnvalves.com/uploads/catalogue/categories/1773730135-ball-valves-04png.png',
+    title: 'Facebook Page',
+    link: 'https://www.facebook.com/rnvalvesandfaucets/',
+    type: 'Image'
+  },
+  {
+    platform: 'Instagram Reel',
+    icon: InstagramIcon,
+    image: 'https://rnvalves.com/uploads/product/715764030-ptmt-faucet-1png.png',
+    title: 'Reel Highlight',
+    link: 'https://www.instagram.com/reel/DYmKS6VIlS4/?igsh=YWU1cDNiZHJzc2Np',
+    type: 'Video'
   }
 ];
 

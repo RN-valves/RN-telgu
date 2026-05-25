@@ -2,13 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-
-// Premium Solid Phone Icon
-const PhoneIcon = ({ size = 24 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19.95 21q-3.125 0-6.175-1.362t-5.35-3.663q-2.3-2.3-3.662-5.35T3.4 4.45q0-.35.125-.663t.375-.537l2.125-2.125q.3-.3.7-.3t.7.3l2.85 2.85q.275.275.275.663t-.275.687L8.6 7.15q-.2.2-.25.425t.025.45q.25.475.588.938t.737.887q.4.4.888.738t.937.587q.225.075.45.025t.425-.25l1.725-1.725q.275-.275.675-.275t.675.275l2.85 2.85q.3.3.3.713t-.3.687l-2.125 2.125q-.225.225-.538.35T19.95 21Z"/>
-  </svg>
-);
+import { Phone } from 'lucide-react';
 
 // Official WhatsApp brand SVG icon
 const WhatsAppIcon = ({ size = 28 }: { size?: number }) => (
@@ -29,7 +23,7 @@ const FloatingButtons = () => {
         className="bg-[#0ea5e9] hover:bg-[#0284c7] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 group flex items-center justify-center focus:outline-none relative"
         aria-label="Call Now"
       >
-        <PhoneIcon size={24} />
+        <Phone size={24} fill="currentColor" />
         <span className="absolute left-full ml-4 bg-white text-gray-800 text-sm font-medium px-4 py-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap lg:left-auto lg:right-full lg:mr-4 lg:ml-0">
           {t('common.callNow')}
         </span>

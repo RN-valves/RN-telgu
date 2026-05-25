@@ -200,7 +200,7 @@ const HeroSlider = () => {
                       <a href="#lead-form" className="flex items-center gap-2 bg-[#0ea5e9] hover:bg-white hover:text-black transition-all text-white font-medium py-3 px-8 rounded-full shadow-[0_0_20px_rgba(14,165,233,0.4)]">
                         {t('hero.cta')} <ArrowRight size={18} />
                       </a>
-                      <a href="https://rnvalves.media/Catalogue/RN-Main-Catalogue-2024.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-transparent border border-white hover:bg-white hover:text-black transition-all text-white font-medium py-3 px-8 rounded-full">
+                      <a href="https://rnvalves.com/catalogue" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-transparent border border-white hover:bg-white hover:text-black transition-all text-white font-medium py-3 px-8 rounded-full">
                         {lang === 'te' ? 'కాటలాగ్ డౌన్‌లోడ్ చేయండి' : 'Download Catalogue'}
                       </a>
                     </motion.div>
