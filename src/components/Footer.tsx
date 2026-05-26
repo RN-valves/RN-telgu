@@ -21,9 +21,9 @@ const Footer = () => {
             <div className="flex space-x-4">
               {[
                 { name: 'FB', url: 'https://www.facebook.com/rnvalvesandfaucets/' },
-                { name: 'YT', url: 'https://youtube.com/channel/UCpUUF6ZFL88S85IuSsHDRSQ' },
+                { name: 'YT', url: 'https://www.youtube.com/@rnvalvesfaucets6841' },
                 { name: 'IG', url: 'https://www.instagram.com/rnvalvesandfaucets/' },
-                { name: 'X', url: 'https://x.com/RNValves' }
+                { name: 'LI', url: 'https://www.linkedin.com/company/rn-valves-faucets/' }
               ].map((social, i) => (
                 <a key={i} href={social.url} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sky-500 hover:text-black transition-all duration-300">
                   <span className="text-[10px] font-bold">{social.name}</span>

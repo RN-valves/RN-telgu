@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Play, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 // Custom Brand Icons following Lucide style
 const InstagramIcon = ({ size = 24 }) => (
@@ -34,15 +35,15 @@ const socialPosts = [
     icon: InstagramIcon,
     image: 'https://rnvalves.com/uploads/product/715764030-ptmt-faucet-1png.png',
     title: 'New Product Launch',
-    link: 'https://instagram.com/rnvalves',
+    link: 'https://www.instagram.com/rnvalvesandfaucets/',
     type: 'Image'
   },
   {
-    platform: 'YouTube',
+    platform: 'YouTube Shorts',
     icon: YoutubeIcon,
     image: 'https://rnvalves.media/Catalogue/categories/1773730022-showers-3png.png',
     title: 'Manufacturing Excellence',
-    link: 'https://youtube.com/rnvalves',
+    link: 'https://youtube.com/shorts/ur05s5OURbI?si=AR5R3aJ6c4z3i4rA',
     type: 'Video'
   },
   {
@@ -50,48 +51,8 @@ const socialPosts = [
     icon: LinkedinIcon,
     image: 'https://rnvalves.com/uploads/catalogue/categories/1773730040-cp-faucets-4png.png',
     title: 'Global Partnerships',
-    link: 'https://linkedin.com/company/rnvalves',
+    link: 'https://www.linkedin.com/company/rn-valves-faucets/',
     type: 'Post'
-  },
-  {
-    platform: 'Facebook',
-    icon: FacebookIcon,
-    image: 'https://rnvalves.com/uploads/catalogue/categories/1773730135-ball-valves-04png.png',
-    title: 'Customer Stories',
-    link: 'https://facebook.com/rnvalves',
-    type: 'Image'
-  },
-  {
-    platform: 'YouTube Channel',
-    icon: YoutubeIcon,
-    image: 'https://rnvalves.media/Catalogue/categories/1773730022-showers-3png.png',
-    title: 'RN Valves YouTube Channel',
-    link: 'https://www.youtube.com/channel/UCpUUF6ZFL88S85IuSsHDRSQ',
-    type: 'Channel'
-  },
-  {
-    platform: 'YouTube Shorts',
-    icon: YoutubeIcon,
-    image: 'https://rnvalves.media/Catalogue/categories/1773730022-showers-3png.png',
-    title: 'Featured Short',
-    link: 'https://youtube.com/shorts/ur05s5OURbI?si=AR5R3aJ6c4z3i4rA',
-    type: 'Video'
-  },
-  {
-    platform: 'Instagram',
-    icon: InstagramIcon,
-    image: 'https://rnvalves.com/uploads/product/715764030-ptmt-faucet-1png.png',
-    title: 'Instagram Page',
-    link: 'https://www.instagram.com/rnvalvesandfaucets/',
-    type: 'Image'
-  },
-  {
-    platform: 'Facebook Page',
-    icon: FacebookIcon,
-    image: 'https://rnvalves.com/uploads/catalogue/categories/1773730135-ball-valves-04png.png',
-    title: 'Facebook Page',
-    link: 'https://www.facebook.com/rnvalvesandfaucets/',
-    type: 'Image'
   },
   {
     platform: 'Instagram Reel',
@@ -103,7 +64,63 @@ const socialPosts = [
   }
 ];
 
+const VideoModal = ({ isOpen, onClose, videoLink }: { isOpen: boolean, onClose: () => void, videoLink: string }) => {
+  if (!isOpen) return null;
+
+  // Extract Shortcode/ID from Instagram link
+  // Handles: https://www.instagram.com/reel/ID/ or https://www.instagram.com/p/ID/
+  const match = videoLink.match(/\/(?:reel|p)\/([^\/?#&]+)/);
+  const shortcode = match ? match[1] : null;
+  const embedUrl = shortcode ? `https://www.instagram.com/reel/${shortcode}/embed/` : videoLink;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+    >
+      <div 
+        className="absolute inset-0 bg-black/90 backdrop-blur-md"
+        onClick={onClose}
+      />
+      
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        className="relative w-full max-w-[400px] aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+      >
+        <button 
+          onClick={onClose}
+          className="absolute top-6 right-6 z-20 w-10 h-10 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-all border border-white/20"
+        >
+          <X size={20} />
+        </button>
+
+        <iframe
+          src={embedUrl}
+          className="w-full h-full border-0"
+          allowTransparency
+          allowFullScreen
+          scrolling="no"
+          frameBorder="0"
+        />
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const SocialGallery = () => {
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+
+  // Prevent scroll when modal is open
+  useEffect(() => {
+    if (selectedVideo) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [selectedVideo]);
   return (
     <section className="py-12 md:py-24 bg-white">
       <div className="container mx-auto px-4 md:px-8">
@@ -119,18 +136,6 @@ const SocialGallery = () => {
               Stay updated with our latest innovations, site transformations, and manufacturing milestones across social platforms.
             </p>
           </div>
-          <div className="flex gap-4">
-            {[InstagramIcon, FacebookIcon, YoutubeIcon, LinkedinIcon].map((Icon, i) => (
-              <motion.a
-                key={i}
-                href="#"
-                whileHover={{ scale: 1.1, translateY: -5 }}
-                className="w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center text-gray-400 hover:text-sky-500 hover:border-sky-500 transition-all duration-300"
-              >
-                <Icon size={20} />
-              </motion.a>
-            ))}
-          </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
@@ -139,6 +144,15 @@ const SocialGallery = () => {
             return (
               <motion.a
                 key={idx}
+                onClick={(e) => {
+                  if (post.type === 'Video' || post.type === 'Channel' || post.type === 'Post') {
+                    // For Instagram Reels specifically, use the modal
+                    if (post.link.includes('instagram.com/reel') || post.link.includes('instagram.com/p/')) {
+                      e.preventDefault();
+                      setSelectedVideo(post.link);
+                    }
+                  }
+                }}
                 href={post.link}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -194,6 +208,12 @@ const SocialGallery = () => {
           })}
         </div>
       </div>
+
+      <VideoModal 
+        isOpen={!!selectedVideo} 
+        onClose={() => setSelectedVideo(null)} 
+        videoLink={selectedVideo || ''} 
+      />
     </section>
   );
 };
